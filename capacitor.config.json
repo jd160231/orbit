@@ -1,0 +1,16 @@
+{
+  "appId": "com.orbit.cosmos",
+  "appName": "ORBIT",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false,
+    "backgroundColor": "#050711"
+  },
+  "android": {
+    "backgroundColor": "#050711",
+    "allowMixedContent": false
+  }
+}

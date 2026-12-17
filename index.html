@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#040814" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>ORBIT</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <canvas id="canvas"></canvas>
+
+    <!-- Ultra-Minimal Title Overlay over Live Orbiting Cosmos -->
+    <div id="title-screen" class="title-screen">
+      <div class="title-stack">
+        <div class="emblem" aria-hidden="true">◎</div>
+        <h1 class="title-word">ORBIT</h1>
+        <button id="btn-play" class="btn-play" type="button">Play</button>
+      </div>
+    </div>
+
+    <!-- Minimal In-Game HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-left">
+        <button id="btn-map" class="hud-btn hud-universe" type="button" aria-label="Open 4-Universe Map">
+          <span id="hud-stage-label">I · 1/18</span>
+        </button>
+      </div>
+
+      <div id="gate-gems" class="gate-gems" aria-label="Harmonic Gates"></div>
+
+      <div class="hud-actions">
+        <button id="btn-retry" class="hud-btn hud-icon" type="button" aria-label="Quick Retry" title="Retry">↻</button>
+        <button id="btn-hint" class="hud-btn" type="button" aria-label="Show Orbit Hint">Hint</button>
+        <button id="btn-music" class="hud-btn hud-icon" type="button" aria-label="Sound and Voice Options">♪</button>
+      </div>
+    </div>
+
+    <!-- Sound & Voice Popover -->
+    <div id="music-popover" class="popover hidden" role="dialog" aria-label="Sound Options">
+      <div class="popover-section">
+        <div class="popover-label">Voice</div>
+        <div id="voice-list" class="voice-list"></div>
+      </div>
+      <div class="popover-divider"></div>
+      <div class="popover-row">
+        <button id="btn-mute" class="pop-action" type="button">Mute Sound</button>
+        <button id="btn-clear" class="pop-action" type="button">Reset</button>
+      </div>
+      <button id="btn-restore-menu" class="pop-action pop-restore hidden" type="button">Restore Purchase</button>
+    </div>
+
+    <!-- Subtle Planet Arrival / Observatory Whisper (Auto-fades cleanly) -->
+    <div id="whisper" class="whisper hidden">
+      <div id="whisper-title" class="whisper-title"></div>
+      <div id="whisper-note" class="whisper-note"></div>
+    </div>
+
+    <!-- Harmonized Celebration Pill with 1–3 Celestial Stars -->
+    <div id="next-wrap" class="next-wrap hidden">
+      <div class="next-card">
+        <div id="earned-stars" class="earned-stars" aria-label="Stars earned"></div>
+        <div class="next-controls">
+          <button id="btn-retry-perfect" class="retry-mini hidden" type="button" title="Retry for 3 Stars">↻</button>
+          <button id="btn-next" class="next-pill" type="button">
+            <span id="next-label">Perfect Orbit</span>
+            <span class="next-arrow">Next →</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scenic 4-Universe Star Map Modal -->
+    <div id="universe-map" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Universes">
+      <div class="map-card">
+        <div class="map-header">
+          <div>
+            <div class="map-eyebrow">COSMOS ATLAS</div>
+            <div id="map-total-stars" class="map-total-stars">✦ 0 / 216</div>
+          </div>
+          <button id="btn-map-close" class="map-close" type="button" aria-label="Close">✕</button>
+        </div>
+
+        <div id="universe-tabs" class="universe-tabs"></div>
+
+        <div class="universe-banner">
+          <div>
+            <div id="u-title" class="u-title">Solar Cradle</div>
+            <div id="u-subtitle" class="u-subtitle">Sunlit Worlds &amp; Pure Gravity</div>
+          </div>
+          <div id="u-stars" class="u-stars">✦ 0 / 54</div>
+        </div>
+
+        <div id="map-field-note" class="map-field-note"></div>
+
+        <div id="planet-grid" class="planet-grid"></div>
+      </div>
+    </div>
+
+    <!-- Unlock All 4 Universes Modal ($2.99 One-Time) -->
+    <div id="paywall-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pw-title">
+      <div class="modal-card">
+        <div class="modal-emblem">◎</div>
+        <h2 id="pw-title" class="modal-title">Unlock All 4 Universes</h2>
+        <p class="modal-body">
+          Journey across 64 more handcrafted planets through Solar Cradle, Sapphire Expanse,
+          Violet Rift, and Event Horizon — 72 worlds in total.
+        </p>
+        <p class="modal-note">One-time purchase · No ads · No subscriptions</p>
+        <button id="btn-unlock" class="modal-primary" type="button">Unlock All 72 Planets · $2.99</button>
+        <div class="modal-secondary-row">
+          <button id="btn-restore" class="modal-link" type="button">Restore Purchase</button>
+          <button id="btn-pw-close" class="modal-link" type="button">Not Now</button>
+        </div>
+        <p id="pw-status" class="modal-status"></p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
