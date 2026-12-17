@@ -219,6 +219,14 @@ body {
   font-size: 16px;
 }
 
+@media (max-width: 520px) {
+  .hud-left { left: 12px; }
+  .hud-actions { right: 12px; gap: 5px; }
+  .hud-btn { height: 32px; padding: 0 10px; font-size: 12px; }
+  .hud-icon { width: 32px; font-size: 14px; }
+  .gate-gems { gap: 8px; padding: 6px 12px; }
+}
+
 /* ── Sound & Voice Popover ── */
 .popover {
   position: fixed;
@@ -577,7 +585,9 @@ body {
   gap: 8px;
   overflow-y: auto;
   padding-right: 2px;
+  scrollbar-width: none;
 }
+.planet-grid::-webkit-scrollbar { display: none; }
 
 @media (max-width: 440px) {
   .planet-grid { grid-template-columns: repeat(2, 1fr); }

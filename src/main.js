@@ -599,7 +599,18 @@ function animate(now) {
       started = true;
       titleScreen.classList.add('hidden');
       hud.classList.remove('hidden');
-      loadConstellation(jumpIdx, { save: true, warp: true });
+      loadConstellation(jumpIdx, { save: true, warp: false });
+      if (params.get('demo') === '1') {
+        const hv = CONSTELLATIONS[jumpIdx].hintVel;
+        if (hv) {
+          physics.spawnMoon(hv.vx, hv.vz, true);
+          for (let s = 0; s < 175; s++) physics.step(1 / 60, null);
+          renderGateGems();
+        }
+      }
+      if (params.get('map') === '1') {
+        openUniverseMap();
+      }
       requestAnimationFrame(animate);
       return;
     }
